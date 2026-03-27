@@ -36,7 +36,7 @@ public class FeedingTroughBlockEntity extends BlockEntity implements Inventory, 
     public static final int MAX_DETECTION_RANGE = 16;
     public static final int DEFAULT_DETECTION_RANGE = 8;
     public static final int MIN_FEED_COOLDOWN_SECONDS = 300;
-    public static final int MAX_FEED_COOLDOWN_SECONDS = 900;
+    public static final int MAX_FEED_COOLDOWN_SECONDS = 600;
     public static final int DEFAULT_FEED_COOLDOWN_SECONDS = 300;
 
     private static final String NBT_STORED_EXP = "StoredExp";

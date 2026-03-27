@@ -11,7 +11,7 @@ All commands are under: /feedingtrough
     Sets horizontal detection range for animals (3–16 blocks). Default is 8.
 
   setcooldown <pos> <seconds>
-    Sets per-mob feed cooldown (300–900 seconds). Default is 300.
+    Sets per-mob feed cooldown (300–600 seconds). Default is 300.
 
   setenabled <pos> <true|false>
     Enables or disables automatic feeding. When disabled, players can still open the GUI; only animal feeding is blocked.

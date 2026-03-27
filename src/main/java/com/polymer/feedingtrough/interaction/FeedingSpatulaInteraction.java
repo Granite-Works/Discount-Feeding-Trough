@@ -91,7 +91,7 @@ public final class FeedingSpatulaInteraction {
                 trough.setDetectionRange(next);
             }
             case COOLDOWN -> {
-                int next = trough.getFeedCooldownSeconds() + 10;
+                int next = trough.getFeedCooldownSeconds() + 20;
                 if (next > FeedingTroughBlockEntity.MAX_FEED_COOLDOWN_SECONDS) {
                     next = FeedingTroughBlockEntity.MIN_FEED_COOLDOWN_SECONDS;
                 }
