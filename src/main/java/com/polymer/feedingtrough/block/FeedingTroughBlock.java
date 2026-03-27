@@ -3,7 +3,7 @@ package com.polymer.feedingtrough.block;
 import com.mojang.serialization.MapCodec;
 import com.polymer.feedingtrough.AnimalFeedingTroughMod;
 import com.polymer.feedingtrough.block.entity.FeedingTroughBlockEntity;
-import com.polymer.feedingtrough.interaction.FeedingClockInteraction;
+import com.polymer.feedingtrough.interaction.FeedingSpatulaInteraction;
 import eu.pb4.polymer.blocks.api.BlockModelType;
 import eu.pb4.polymer.blocks.api.PolymerBlockModel;
 import eu.pb4.polymer.blocks.api.PolymerBlockResourceUtils;
@@ -150,10 +150,10 @@ public class FeedingTroughBlock extends BlockWithEntity implements PolymerTextur
             return ActionResult.PASS_TO_DEFAULT_BLOCK_ACTION;
         }
         if (player instanceof ServerPlayerEntity sp
-                && FeedingClockInteraction.holdingFeedingClock(player)) {
+                && FeedingSpatulaInteraction.holdingFeedingSpatula(player)) {
             BlockEntity be = world.getBlockEntity(pos);
             if (be instanceof FeedingTroughBlockEntity trough
-                    && FeedingClockInteraction.tryUseClockOnTrough(sp, trough)) {
+                    && FeedingSpatulaInteraction.tryUseSpatulaOnTrough(sp, trough)) {
                 return ActionResult.SUCCESS_SERVER;
             }
         }

@@ -4,8 +4,8 @@ import com.polymer.feedingtrough.block.FeedingTroughBlock;
 import com.polymer.feedingtrough.block.entity.FeedingTroughBlockEntity;
 import com.polymer.feedingtrough.command.FeedingTroughCommands;
 import com.polymer.feedingtrough.entity.ai.sensor.FeedingTroughSensor;
-import com.polymer.feedingtrough.interaction.FeedingClockInteraction;
-import com.polymer.feedingtrough.item.FeedingClockItem;
+import com.polymer.feedingtrough.interaction.FeedingSpatulaInteraction;
+import com.polymer.feedingtrough.item.FeedingSpatulaItem;
 import eu.pb4.polymer.core.api.block.PolymerBlockUtils;
 import eu.pb4.polymer.core.api.item.PolymerBlockItem;
 import eu.pb4.polymer.resourcepack.api.PolymerResourcePackUtils;
@@ -44,7 +44,7 @@ public class AnimalFeedingTroughMod implements ModInitializer {
     public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
     public static final Identifier FEEDING_TROUGH_ID = Identifier.of(MOD_ID, "feeding_trough");
-    public static final Identifier FEEDING_CLOCK_ID = Identifier.of(MOD_ID, "feeding_clock");
+    public static final Identifier FEEDING_SPATULA_ID = Identifier.of(MOD_ID, "feeding_spatula");
 
     public static final Block FEEDING_TROUGH_BLOCK = new FeedingTroughBlock(
             AbstractBlock.Settings.create()
@@ -63,9 +63,9 @@ public class AnimalFeedingTroughMod implements ModInitializer {
             Items.COMPOSTER
     );
 
-    public static final Item FEEDING_CLOCK_ITEM = new FeedingClockItem(
+    public static final Item FEEDING_SPATULA_ITEM = new FeedingSpatulaItem(
             new Item.Settings()
-                    .registryKey(RegistryKey.of(RegistryKeys.ITEM, FEEDING_CLOCK_ID))
+                    .registryKey(RegistryKey.of(RegistryKeys.ITEM, FEEDING_SPATULA_ID))
     );
 
     @SuppressWarnings("deprecation")
@@ -102,8 +102,8 @@ public class AnimalFeedingTroughMod implements ModInitializer {
 
         Registry.register(Registries.BLOCK, FEEDING_TROUGH_ID, FEEDING_TROUGH_BLOCK);
         Registry.register(Registries.ITEM, FEEDING_TROUGH_ID, FEEDING_TROUGH_ITEM);
-        Registry.register(Registries.ITEM, FEEDING_CLOCK_ID, FEEDING_CLOCK_ITEM);
-        RegistrySyncUtils.setServerEntry(Registries.ITEM, FEEDING_CLOCK_ID);
+        Registry.register(Registries.ITEM, FEEDING_SPATULA_ID, FEEDING_SPATULA_ITEM);
+        RegistrySyncUtils.setServerEntry(Registries.ITEM, FEEDING_SPATULA_ID);
         Registry.register(Registries.BLOCK_ENTITY_TYPE, FEEDING_TROUGH_ID, FEEDING_TROUGH_BLOCK_ENTITY);
 
         PolymerBlockUtils.registerBlockEntity(FEEDING_TROUGH_BLOCK_ENTITY);
@@ -126,13 +126,13 @@ public class AnimalFeedingTroughMod implements ModInitializer {
 
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.FUNCTIONAL).register(entries -> {
             entries.add(FEEDING_TROUGH_ITEM);
-            entries.add(FEEDING_CLOCK_ITEM);
+            entries.add(FEEDING_SPATULA_ITEM);
         });
 
-        FeedingClockInteraction.register();
+        FeedingSpatulaInteraction.register();
 
         ServerPlayConnectionEvents.DISCONNECT.register((handler, server) ->
-                FeedingClockInteraction.removeSession(handler.getPlayer().getUuid()));
+                FeedingSpatulaInteraction.removeSession(handler.getPlayer().getUuid()));
 
         CommandRegistrationCallback.EVENT.register(FeedingTroughCommands::register);
 

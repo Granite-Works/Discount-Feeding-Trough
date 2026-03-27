@@ -15,10 +15,10 @@ import java.util.concurrent.ConcurrentHashMap;
  * Sneak + left-click: cycle which setting is active (enabled / range / cooldown / reset).
  * Right-click: change that setting (toggle, step, or apply reset).
  */
-public final class FeedingClockInteraction {
+public final class FeedingSpatulaInteraction {
     private static final ConcurrentHashMap<java.util.UUID, Session> SESSIONS = new ConcurrentHashMap<>();
 
-    private FeedingClockInteraction() {
+    private FeedingSpatulaInteraction() {
     }
 
     public static void removeSession(java.util.UUID playerId) {
@@ -30,7 +30,7 @@ public final class FeedingClockInteraction {
             if (world.isClient() || player.isSpectator() || !player.isSneaking() || !(player instanceof ServerPlayerEntity sp)) {
                 return ActionResult.PASS;
             }
-            if (!holdingFeedingClock(player)) {
+            if (!holdingFeedingSpatula(player)) {
                 return ActionResult.PASS;
             }
             if (!world.getBlockState(pos).getBlock().equals(AnimalFeedingTroughMod.FEEDING_TROUGH_BLOCK)) {
@@ -48,12 +48,10 @@ public final class FeedingClockInteraction {
     }
 
     /**
-     * Server-side: right-click on trough while holding feeding clock.
-     *
      * @return true if handled (caller should not open GUI)
      */
-    public static boolean tryUseClockOnTrough(ServerPlayerEntity player, FeedingTroughBlockEntity trough) {
-        if (!holdingFeedingClock(player)) {
+    public static boolean tryUseSpatulaOnTrough(ServerPlayerEntity player, FeedingTroughBlockEntity trough) {
+        if (!holdingFeedingSpatula(player)) {
             return false;
         }
         if (!canReach(player, trough)) {
@@ -63,9 +61,9 @@ public final class FeedingClockInteraction {
         return true;
     }
 
-    public static boolean holdingFeedingClock(PlayerEntity player) {
-        return player.getMainHandStack().isOf(AnimalFeedingTroughMod.FEEDING_CLOCK_ITEM)
-                || player.getOffHandStack().isOf(AnimalFeedingTroughMod.FEEDING_CLOCK_ITEM);
+    public static boolean holdingFeedingSpatula(PlayerEntity player) {
+        return player.getMainHandStack().isOf(AnimalFeedingTroughMod.FEEDING_SPATULA_ITEM)
+                || player.getOffHandStack().isOf(AnimalFeedingTroughMod.FEEDING_SPATULA_ITEM);
     }
 
     private static boolean canReach(ServerPlayerEntity player, FeedingTroughBlockEntity trough) {
@@ -107,14 +105,14 @@ public final class FeedingClockInteraction {
     private static void sendStatus(ServerPlayerEntity player, FeedingTroughBlockEntity trough, Field field) {
         Text line = switch (field) {
             case ENABLED -> Text.translatable(
-                    "animal_feeding_trough.clock.status.enabled",
-                    Text.translatable(trough.isTroughEnabled() ? "animal_feeding_trough.clock.on" : "animal_feeding_trough.clock.off"));
-            case RANGE -> Text.translatable("animal_feeding_trough.clock.status.range", trough.getDetectionRange());
-            case COOLDOWN -> Text.translatable("animal_feeding_trough.clock.status.cooldown", trough.getFeedCooldownSeconds());
-            case RESET -> Text.translatable("animal_feeding_trough.clock.status.reset");
+                    "animal_feeding_trough.spatula.status.enabled",
+                    Text.translatable(trough.isTroughEnabled() ? "animal_feeding_trough.spatula.on" : "animal_feeding_trough.spatula.off"));
+            case RANGE -> Text.translatable("animal_feeding_trough.spatula.status.range", trough.getDetectionRange());
+            case COOLDOWN -> Text.translatable("animal_feeding_trough.spatula.status.cooldown", trough.getFeedCooldownSeconds());
+            case RESET -> Text.translatable("animal_feeding_trough.spatula.status.reset");
         };
-        Text hint = Text.translatable("animal_feeding_trough.clock.hint");
-        player.sendMessage(Text.translatable("animal_feeding_trough.clock.bar", line, hint), true);
+        Text hint = Text.translatable("animal_feeding_trough.spatula.hint");
+        player.sendMessage(Text.translatable("animal_feeding_trough.spatula.bar", line, hint), true);
     }
 
     private enum Field {

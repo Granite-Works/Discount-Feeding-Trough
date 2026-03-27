@@ -15,22 +15,22 @@ import net.minecraft.util.hit.BlockHitResult;
 import org.jetbrains.annotations.Nullable;
 import xyz.nucleoid.packettweaker.PacketContext;
 
-public class FeedingClockItem extends Item implements PolymerItem {
-    private static final Identifier CLOCK_MODEL = Identifier.ofVanilla("clock");
+public class FeedingSpatulaItem extends Item implements PolymerItem {
+    private static final Identifier SPATULA_MODEL = Identifier.of(AnimalFeedingTroughMod.MOD_ID, "feeding_spatula");
 
-    public FeedingClockItem(Settings settings) {
+    public FeedingSpatulaItem(Settings settings) {
         super(settings);
     }
 
     @Override
     public Item getPolymerItem(ItemStack itemStack, PacketContext context) {
-        return Items.CLOCK;
+        return Items.WOODEN_HOE;
     }
 
     @Override
     @Nullable
     public Identifier getPolymerItemModel(ItemStack stack, PacketContext context) {
-        return CLOCK_MODEL;
+        return SPATULA_MODEL;
     }
 
     @Override

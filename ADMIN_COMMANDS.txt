@@ -1,6 +1,6 @@
 Animal Feeding Trough — admin commands (requires gamemaster permission / op level 2+)
 
-Players configure troughs in-world with Discount's Feeding Clock (see mod documentation). Resetting a trough to defaults is only possible with the clock, not via these commands.
+Players configure troughs in-world with Discount's Feeding Spatula (see mod documentation). Resetting a trough to defaults is only possible with the spatula, not via these commands.
 
 All commands are under: /feedingtrough
 
