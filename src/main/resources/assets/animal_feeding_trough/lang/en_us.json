@@ -14,6 +14,6 @@
   "animal_feeding_trough.clock.status.range": "Detection range: %s blocks",
   "animal_feeding_trough.clock.status.cooldown": "Feed cooldown: %s sec per animal",
   "animal_feeding_trough.clock.status.reset": "Reset to defaults (use while selected)",
-  "animal_feeding_trough.clock.hint": "Attack: next · Use: apply",
+  "animal_feeding_trough.clock.hint": "Sneak+Attack: next · Right-click: apply",
   "animal_feeding_trough.clock.bar": "%s · %s"
 }

@@ -12,13 +12,17 @@ import net.minecraft.util.math.BlockPos;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * Sneak + attack: cycle which setting is active (enabled / range / cooldown / reset).
- * Sneak + use (right-click): change that setting (toggle, step, or apply reset).
+ * Sneak + left-click: cycle which setting is active (enabled / range / cooldown / reset).
+ * Right-click: change that setting (toggle, step, or apply reset).
  */
 public final class FeedingClockInteraction {
     private static final ConcurrentHashMap<java.util.UUID, Session> SESSIONS = new ConcurrentHashMap<>();
 
     private FeedingClockInteraction() {
+    }
+
+    public static void removeSession(java.util.UUID playerId) {
+        SESSIONS.remove(playerId);
     }
 
     public static void register() {
@@ -44,12 +48,12 @@ public final class FeedingClockInteraction {
     }
 
     /**
-     * Server-side: sneak + use on trough while holding feeding clock.
+     * Server-side: right-click on trough while holding feeding clock.
      *
      * @return true if handled (caller should not open GUI)
      */
-    public static boolean tryHandleSneakUseWithClock(ServerPlayerEntity player, FeedingTroughBlockEntity trough) {
-        if (!player.isSneaking() || !holdingFeedingClock(player)) {
+    public static boolean tryUseClockOnTrough(ServerPlayerEntity player, FeedingTroughBlockEntity trough) {
+        if (!holdingFeedingClock(player)) {
             return false;
         }
         if (!canReach(player, trough)) {

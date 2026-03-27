@@ -16,7 +16,7 @@ public class FeedingTroughScreenHandler extends ScreenHandler {
     public FeedingTroughScreenHandler(int syncId, PlayerInventory playerInventory, Inventory troughInventory) {
         super(ScreenHandlerType.HOPPER, syncId);
         this.troughInventory = troughInventory;
-        if (!(troughInventory instanceof FeedingTroughBlockEntity be)) {
+        if (!(troughInventory instanceof FeedingTroughBlockEntity)) {
             throw new IllegalArgumentException("Expected FeedingTroughBlockEntity");
         }
         troughInventory.onOpen(playerInventory.player);

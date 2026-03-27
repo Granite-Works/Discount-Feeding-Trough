@@ -8,12 +8,12 @@ import com.polymer.feedingtrough.interaction.FeedingClockInteraction;
 import com.polymer.feedingtrough.item.FeedingClockItem;
 import eu.pb4.polymer.core.api.block.PolymerBlockUtils;
 import eu.pb4.polymer.core.api.item.PolymerBlockItem;
-import eu.pb4.polymer.core.api.item.PolymerItem;
 import eu.pb4.polymer.resourcepack.api.PolymerResourcePackUtils;
 import eu.pb4.polymer.rsm.api.RegistrySyncUtils;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.block.AbstractBlock;
@@ -130,6 +130,9 @@ public class AnimalFeedingTroughMod implements ModInitializer {
         });
 
         FeedingClockInteraction.register();
+
+        ServerPlayConnectionEvents.DISCONNECT.register((handler, server) ->
+                FeedingClockInteraction.removeSession(handler.getPlayer().getUuid()));
 
         CommandRegistrationCallback.EVENT.register(FeedingTroughCommands::register);
 

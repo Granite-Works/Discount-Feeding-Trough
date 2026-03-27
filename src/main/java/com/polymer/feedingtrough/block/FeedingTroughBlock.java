@@ -149,11 +149,11 @@ public class FeedingTroughBlock extends BlockWithEntity implements PolymerTextur
         if (world.isClient()) {
             return ActionResult.PASS_TO_DEFAULT_BLOCK_ACTION;
         }
-        if (player instanceof ServerPlayerEntity sp && player.isSneaking()
+        if (player instanceof ServerPlayerEntity sp
                 && FeedingClockInteraction.holdingFeedingClock(player)) {
             BlockEntity be = world.getBlockEntity(pos);
             if (be instanceof FeedingTroughBlockEntity trough
-                    && FeedingClockInteraction.tryHandleSneakUseWithClock(sp, trough)) {
+                    && FeedingClockInteraction.tryUseClockOnTrough(sp, trough)) {
                 return ActionResult.SUCCESS_SERVER;
             }
         }
