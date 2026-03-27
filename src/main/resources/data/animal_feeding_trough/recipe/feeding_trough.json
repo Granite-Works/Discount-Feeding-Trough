@@ -1,0 +1,14 @@
+{
+    "type": "minecraft:crafting_shaped",
+    "pattern": [
+        "# #",
+        "###"
+    ],
+    "key": {
+        "#": "#minecraft:wooden_slabs"
+    },
+    "result": {
+        "id": "animal_feeding_trough:feeding_trough",
+        "count": 1
+    }
+}

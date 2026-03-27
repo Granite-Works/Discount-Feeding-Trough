@@ -1,0 +1,22 @@
+Animal Feeding Trough — admin commands (requires gamemaster permission / op level 2+)
+
+Players configure troughs in-world with Discount's Feeding Clock (see mod documentation). Resetting a trough to defaults is only possible with the clock, not via these commands.
+
+All commands are under: /feedingtrough
+
+  help
+    Lists available subcommands (same information as this file).
+
+  setrange <pos> <blocks>
+    Sets horizontal detection range for animals (3–16 blocks). Default is 8.
+
+  setcooldown <pos> <seconds>
+    Sets per-mob feed cooldown (300–900 seconds). Default is 300.
+
+  setenabled <pos> <true|false>
+    Enables or disables automatic feeding. When disabled, players can still open the GUI; only animal feeding is blocked.
+
+  info <pos>
+    Prints enabled state, detection range, and feed cooldown for the trough at the given position.
+
+Replace <pos> with block coordinates (e.g. ~ ~-1 ~). Use F3 to read coordinates.

@@ -1,0 +1,15 @@
+{
+    "type": "minecraft:crafting_shaped",
+    "pattern": [
+        "#C#",
+        "###"
+    ],
+    "key": {
+        "#": "#minecraft:wooden_slabs",
+        "C": "minecraft:clock"
+    },
+    "result": {
+        "id": "animal_feeding_trough:feeding_clock",
+        "count": 1
+    }
+}

@@ -1,0 +1,29 @@
+{
+    "schemaVersion": 1,
+    "id": "animal_feeding_trough",
+    "version": "${version}",
+    "name": "Animal Feeding Trough (Polymer)",
+    "description": "Adds Discount's Feeding Trough and Discount's Feeding Clock for in-world settings. Server-side Polymer content; Java clients do not need this mod (resource pack optional).",
+    "authors": ["Polymer Rebuild"],
+    "contact": {},
+    "license": "CC0-1.0",
+    "accessWidener": "animal_feeding_trough.accesswidener",
+    "environment": "server",
+    "entrypoints": {
+        "main": [
+            "com.polymer.feedingtrough.AnimalFeedingTroughMod"
+        ]
+    },
+    "mixins": [
+        "animal_feeding_trough.mixins.json"
+    ],
+    "depends": {
+        "fabricloader": ">=0.18.0",
+        "minecraft": "~1.21.11",
+        "java": ">=21",
+        "fabric-api": "*",
+        "polymer-core": "*",
+        "polymer-blocks": "*",
+        "polymer-resource-pack": "*"
+    }
+}

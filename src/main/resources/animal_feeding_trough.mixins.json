@@ -1,0 +1,24 @@
+{
+    "required": true,
+    "minVersion": "0.8",
+    "package": "com.polymer.feedingtrough.mixin",
+    "compatibilityLevel": "JAVA_21",
+    "mixins": [
+        "AnimalEntityMixin",
+        "GoalSelectorAccessor",
+        "MobEntityAccessor",
+        "TemptGoalAccessor",
+        "AxolotlEntityMixin",
+        "AxolotlBrainMixin",
+        "GoatEntityMixin",
+        "GoatBrainMixin",
+        "FrogEntityMixin",
+        "FrogBrainMixin",
+        "CamelBrainMixin",
+        "ArmadilloBrainMixin",
+        "SnifferBrainMixin"
+    ],
+    "injectors": {
+        "defaultRequire": 1
+    }
+}

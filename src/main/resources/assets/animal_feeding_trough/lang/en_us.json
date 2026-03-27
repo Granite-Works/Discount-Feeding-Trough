@@ -1,0 +1,19 @@
+{
+  "block.animal_feeding_trough.feeding_trough": "Discount's Feeding Trough",
+  "item.animal_feeding_trough.feeding_clock": "Discount's Feeding Clock",
+  "command.animal_feeding_trough.help": "Animal Feeding Trough admin: /feedingtrough setrange | setcooldown | setenabled | info (see ADMIN_COMMANDS.txt). Players reset troughs with Discount's Feeding Clock only.",
+  "command.animal_feeding_trough.setrange.ok": "Detection range set to %s blocks.",
+  "command.animal_feeding_trough.setcooldown.ok": "Per-mob feed cooldown set to %s seconds.",
+  "command.animal_feeding_trough.setenabled.ok": "Trough enabled: %s",
+  "command.animal_feeding_trough.info": "Enabled: %s | Range: %s blocks | Cooldown: %s s",
+  "command.animal_feeding_trough.not_server_world": "This command must run on the server.",
+  "command.animal_feeding_trough.not_trough": "No feeding trough at that position.",
+  "animal_feeding_trough.clock.on": "On",
+  "animal_feeding_trough.clock.off": "Off",
+  "animal_feeding_trough.clock.status.enabled": "Trough power: %s",
+  "animal_feeding_trough.clock.status.range": "Detection range: %s blocks",
+  "animal_feeding_trough.clock.status.cooldown": "Feed cooldown: %s sec per animal",
+  "animal_feeding_trough.clock.status.reset": "Reset to defaults (use while selected)",
+  "animal_feeding_trough.clock.hint": "Attack: next · Use: apply",
+  "animal_feeding_trough.clock.bar": "%s · %s"
+}
