@@ -1,13 +1,9 @@
 {
-    "type": "minecraft:crafting_shaped",
-    "pattern": [
-        "#C#",
-        "###"
+    "type": "minecraft:crafting_shapeless",
+    "ingredients": [
+        "minecraft:stick",
+        "minecraft:iron_ingot"
     ],
-    "key": {
-        "#": "#minecraft:wooden_slabs",
-        "C": "minecraft:clock"
-    },
     "result": {
         "id": "animal_feeding_trough:feeding_spatula",
         "count": 1
