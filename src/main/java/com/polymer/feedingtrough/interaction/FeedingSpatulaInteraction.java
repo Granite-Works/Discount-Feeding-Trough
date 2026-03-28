@@ -105,14 +105,14 @@ public final class FeedingSpatulaInteraction {
     private static void sendStatus(ServerPlayerEntity player, FeedingTroughBlockEntity trough, Field field) {
         Text line = switch (field) {
             case ENABLED -> Text.translatable(
-                    "animal_feeding_trough.spatula.status.enabled",
-                    Text.translatable(trough.isTroughEnabled() ? "animal_feeding_trough.spatula.on" : "animal_feeding_trough.spatula.off"));
-            case RANGE -> Text.translatable("animal_feeding_trough.spatula.status.range", trough.getDetectionRange());
-            case COOLDOWN -> Text.translatable("animal_feeding_trough.spatula.status.cooldown", trough.getFeedCooldownSeconds());
-            case RESET -> Text.translatable("animal_feeding_trough.spatula.status.reset");
+                    "discount_feeding_trough.spatula.status.enabled",
+                    Text.translatable(trough.isTroughEnabled() ? "discount_feeding_trough.spatula.on" : "discount_feeding_trough.spatula.off"));
+            case RANGE -> Text.translatable("discount_feeding_trough.spatula.status.range", trough.getDetectionRange());
+            case COOLDOWN -> Text.translatable("discount_feeding_trough.spatula.status.cooldown", trough.getFeedCooldownSeconds());
+            case RESET -> Text.translatable("discount_feeding_trough.spatula.status.reset");
         };
-        Text hint = Text.translatable("animal_feeding_trough.spatula.hint");
-        player.sendMessage(Text.translatable("animal_feeding_trough.spatula.bar", line, hint), true);
+        Text hint = Text.translatable("discount_feeding_trough.spatula.hint");
+        player.sendMessage(Text.translatable("discount_feeding_trough.spatula.bar", line, hint), true);
     }
 
     private enum Field {

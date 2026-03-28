@@ -15,7 +15,7 @@ repositories {
 }
 
 loom {
-    accessWidenerPath = file("src/main/resources/animal_feeding_trough.accesswidener")
+    accessWidenerPath = file("src/main/resources/discount_feeding_trough.accesswidener")
 }
 
 dependencies {

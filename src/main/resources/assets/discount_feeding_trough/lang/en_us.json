@@ -1,0 +1,19 @@
+{
+  "block.discount_feeding_trough.feeding_trough": "Discount's Feeding Trough",
+  "item.discount_feeding_trough.feeding_spatula": "Discount's Feeding Spatula",
+  "command.discount_feeding_trough.help": "Discount's Feeding Trough admin: /feedingtrough setrange | setcooldown | setenabled | info (see ADMIN_COMMANDS.txt). Players adjust troughs with Discount's Feeding Spatula.",
+  "command.discount_feeding_trough.setrange.ok": "Detection range set to %s blocks.",
+  "command.discount_feeding_trough.setcooldown.ok": "Per-mob feed cooldown set to %s seconds.",
+  "command.discount_feeding_trough.setenabled.ok": "Trough enabled: %s",
+  "command.discount_feeding_trough.info": "Enabled: %s | Range: %s blocks | Cooldown: %s s",
+  "command.discount_feeding_trough.not_server_world": "This command must run on the server.",
+  "command.discount_feeding_trough.not_trough": "No feeding trough at that position.",
+  "discount_feeding_trough.spatula.on": "On",
+  "discount_feeding_trough.spatula.off": "Off",
+  "discount_feeding_trough.spatula.status.enabled": "Trough power: %s",
+  "discount_feeding_trough.spatula.status.range": "Detection range: %s blocks",
+  "discount_feeding_trough.spatula.status.cooldown": "Feed cooldown: %s sec per animal",
+  "discount_feeding_trough.spatula.status.reset": "Reset to defaults (use while selected)",
+  "discount_feeding_trough.spatula.hint": "Sneak+Attack: next · Right-click: apply",
+  "discount_feeding_trough.spatula.bar": "%s · %s"
+}

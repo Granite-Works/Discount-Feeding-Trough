@@ -5,4 +5,4 @@ pluginManagement {
         gradlePluginPortal()
     }
 }
-rootProject.name = 'animal-feeding-trough-polymer'
+rootProject.name = 'discount-feeding-trough-polymer'

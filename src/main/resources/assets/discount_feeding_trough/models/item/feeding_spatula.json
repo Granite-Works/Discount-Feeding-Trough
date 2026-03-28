@@ -1,11 +1,11 @@
 {
 	"credit": "Made with Blockbench",
 	"textures": {
-		"0": "animal_feeding_trough:item/spatula_handle",
-		"1": "animal_feeding_trough:item/spatula_neck",
-		"2": "animal_feeding_trough:item/spatula_collar",
-		"3": "animal_feeding_trough:item/spatula_head",
-		"particle": "animal_feeding_trough:item/spatula_handle"
+		"0": "discount_feeding_trough:item/spatula_handle",
+		"1": "discount_feeding_trough:item/spatula_neck",
+		"2": "discount_feeding_trough:item/spatula_collar",
+		"3": "discount_feeding_trough:item/spatula_head",
+		"particle": "discount_feeding_trough:item/spatula_handle"
 	},
 	"elements": [
 		{

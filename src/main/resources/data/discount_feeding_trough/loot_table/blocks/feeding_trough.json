@@ -7,7 +7,7 @@
             "entries": [
                 {
                     "type": "minecraft:item",
-                    "name": "animal_feeding_trough:feeding_trough"
+                    "name": "discount_feeding_trough:feeding_trough"
                 }
             ],
             "conditions": [

@@ -1,15 +1,15 @@
 {
 	"textures": {
-		"0": "animal_feeding_trough:block/base",
-		"1": "animal_feeding_trough:block/layer_1",
-		"2": "animal_feeding_trough:block/feet",
-		"3": "animal_feeding_trough:block/layer_2",
-		"4": "animal_feeding_trough:block/layer_3",
-		"5": "animal_feeding_trough:block/layer_3b",
-		"6": "animal_feeding_trough:block/layer_4",
-		"7": "animal_feeding_trough:block/layer_5",
-		"8": "animal_feeding_trough:block/layer_6",
-		"particle": "animal_feeding_trough:block/base"
+		"0": "discount_feeding_trough:block/base",
+		"1": "discount_feeding_trough:block/layer_1",
+		"2": "discount_feeding_trough:block/feet",
+		"3": "discount_feeding_trough:block/layer_2",
+		"4": "discount_feeding_trough:block/layer_3",
+		"5": "discount_feeding_trough:block/layer_3b",
+		"6": "discount_feeding_trough:block/layer_4",
+		"7": "discount_feeding_trough:block/layer_5",
+		"8": "discount_feeding_trough:block/layer_6",
+		"particle": "discount_feeding_trough:block/base"
 	},
 	"elements": [
 		{

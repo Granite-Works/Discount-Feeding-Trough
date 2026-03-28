@@ -1,13 +1,17 @@
 {
     "schemaVersion": 1,
-    "id": "animal_feeding_trough",
+    "id": "discount_feeding_trough",
     "version": "${version}",
-    "name": "Animal Feeding Trough (Polymer)",
-    "description": "Adds Discount's Feeding Trough and Discount's Feeding Clock for in-world settings. Server-side Polymer content; Java clients do not need this mod (resource pack optional).",
-    "authors": ["Polymer Rebuild"],
-    "contact": {},
+    "name": "Discount's Feeding Trough",
+    "description": "Discount's Feeding Trough and Feeding Spatula: server-side animal feeding with per-trough settings (Polymer). Java clients do not need the mod installed; Polymer serves models via resource pack.",
+    "authors": ["Discount152"],
+    "contact": {
+        "homepage": "https://github.com/Discount152/Discount-Feeding-Trough",
+        "sources": "https://github.com/Discount152/Discount-Feeding-Trough",
+        "issues": "https://github.com/Discount152/Discount-Feeding-Trough/issues"
+    },
     "license": "CC0-1.0",
-    "accessWidener": "animal_feeding_trough.accesswidener",
+    "accessWidener": "discount_feeding_trough.accesswidener",
     "environment": "server",
     "entrypoints": {
         "main": [
@@ -15,7 +19,7 @@
         ]
     },
     "mixins": [
-        "animal_feeding_trough.mixins.json"
+        "discount_feeding_trough.mixins.json"
     ],
     "depends": {
         "fabricloader": ">=0.18.0",

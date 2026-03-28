@@ -40,7 +40,7 @@ import java.nio.file.Path;
 import java.util.Optional;
 
 public class AnimalFeedingTroughMod implements ModInitializer {
-    public static final String MOD_ID = "animal_feeding_trough";
+    public static final String MOD_ID = "discount_feeding_trough";
     public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
     public static final Identifier FEEDING_TROUGH_ID = Identifier.of(MOD_ID, "feeding_trough");

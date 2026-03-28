@@ -315,7 +315,7 @@ public class FeedingTroughBlockEntity extends BlockEntity implements Inventory, 
 
     @Override
     public Text getDisplayName() {
-        return Text.translatable("block.animal_feeding_trough.feeding_trough");
+        return Text.translatable("block.discount_feeding_trough.feeding_trough");
     }
 
     @Override

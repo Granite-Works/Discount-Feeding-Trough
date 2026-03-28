@@ -25,7 +25,7 @@ public final class FeedingTroughCommands {
         dispatcher.register(literal("feedingtrough")
                 .requires(s -> s.getPermissions().hasPermission(new Permission.Level(PermissionLevel.GAMEMASTERS)))
                 .then(literal("help").executes(ctx -> {
-                    ctx.getSource().sendFeedback(() -> Text.translatable("command.animal_feeding_trough.help"), false);
+                    ctx.getSource().sendFeedback(() -> Text.translatable("command.discount_feeding_trough.help"), false);
                     return 1;
                 }))
                 .then(literal("setrange")
@@ -67,27 +67,27 @@ public final class FeedingTroughCommands {
     private static int setRange(ServerCommandSource source, BlockPos pos, int blocks) {
         return modify(source, pos, trough -> {
             trough.setDetectionRange(blocks);
-            source.sendFeedback(() -> Text.translatable("command.animal_feeding_trough.setrange.ok", blocks), true);
+            source.sendFeedback(() -> Text.translatable("command.discount_feeding_trough.setrange.ok", blocks), true);
         });
     }
 
     private static int setCooldown(ServerCommandSource source, BlockPos pos, int seconds) {
         return modify(source, pos, trough -> {
             trough.setFeedCooldownSeconds(seconds);
-            source.sendFeedback(() -> Text.translatable("command.animal_feeding_trough.setcooldown.ok", seconds), true);
+            source.sendFeedback(() -> Text.translatable("command.discount_feeding_trough.setcooldown.ok", seconds), true);
         });
     }
 
     private static int setEnabled(ServerCommandSource source, BlockPos pos, boolean enabled) {
         return modify(source, pos, trough -> {
             trough.setTroughEnabled(enabled);
-            source.sendFeedback(() -> Text.translatable("command.animal_feeding_trough.setenabled.ok", enabled), true);
+            source.sendFeedback(() -> Text.translatable("command.discount_feeding_trough.setenabled.ok", enabled), true);
         });
     }
 
     private static int info(ServerCommandSource source, BlockPos pos) {
         return modify(source, pos, trough -> {
-            source.sendFeedback(() -> Text.translatable("command.animal_feeding_trough.info",
+            source.sendFeedback(() -> Text.translatable("command.discount_feeding_trough.info",
                     trough.isTroughEnabled(),
                     trough.getDetectionRange(),
                     trough.getFeedCooldownSeconds()), false);
@@ -96,12 +96,12 @@ public final class FeedingTroughCommands {
 
     private static int modify(ServerCommandSource source, BlockPos pos, java.util.function.Consumer<FeedingTroughBlockEntity> action) {
         if (!(source.getWorld() instanceof ServerWorld world)) {
-            source.sendError(Text.translatable("command.animal_feeding_trough.not_server_world"));
+            source.sendError(Text.translatable("command.discount_feeding_trough.not_server_world"));
             return 0;
         }
         var be = world.getBlockEntity(pos);
         if (!(be instanceof FeedingTroughBlockEntity trough)) {
-            source.sendError(Text.translatable("command.animal_feeding_trough.not_trough"));
+            source.sendError(Text.translatable("command.discount_feeding_trough.not_trough"));
             return 0;
         }
         action.accept(trough);
