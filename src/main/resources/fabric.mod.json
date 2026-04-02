@@ -3,7 +3,7 @@
     "id": "discount_feeding_trough",
     "version": "${version}",
     "name": "Discount's Feeding Trough",
-    "description": "Discount's Feeding Trough and Feeding Spatula: server-side animal feeding with per-trough settings (Polymer). Java clients do not need the mod installed; Polymer serves models via resource pack.",
+    "description": "Discount's Feeding Trough and Feeding Spatula: server-side animal feeding with per-trough settings (Polymer). Install Floodgate and Geyser-Fabric on the server if you want Bedrock players and forms; Java-only servers and clients do not need them. Polymer serves models via resource pack.",
     "authors": ["Discount152"],
     "contact": {
         "homepage": "https://github.com/Discount152/Discount-Feeding-Trough",
@@ -12,14 +12,21 @@
     },
     "license": "CC0-1.0",
     "accessWidener": "discount_feeding_trough.accesswidener",
-    "environment": "server",
+    "environment": "*",
     "entrypoints": {
         "main": [
-            "com.polymer.feedingtrough.AnimalFeedingTroughMod"
+            "com.polymer.feedingtrough.DiscountFeedingTroughMod"
+        ],
+        "client": [
+            "com.polymer.feedingtrough.client.DiscountFeedingTroughClient"
         ]
     },
     "mixins": [
-        "discount_feeding_trough.mixins.json"
+        "discount_feeding_trough.mixins.json",
+        {
+            "config": "discount_feeding_trough.client.mixins.json",
+            "environment": "client"
+        }
     ],
     "depends": {
         "fabricloader": ">=0.18.0",
@@ -29,5 +36,9 @@
         "polymer-core": "*",
         "polymer-blocks": "*",
         "polymer-resource-pack": "*"
+    },
+    "recommends": {
+        "floodgate": ">=2.2.5",
+        "geyser-fabric": ">=2.9.4"
     }
 }

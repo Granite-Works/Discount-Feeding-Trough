@@ -1,0 +1,14 @@
+{
+  "variants": {
+    "level=0,waterlogged=false": { "model": "discount_feeding_trough:block/feeding_trough_empty" },
+    "level=0,waterlogged=true": { "model": "discount_feeding_trough:block/feeding_trough_empty" },
+    "level=1,waterlogged=false": { "model": "discount_feeding_trough:block/feeding_trough_half" },
+    "level=1,waterlogged=true": { "model": "discount_feeding_trough:block/feeding_trough_half" },
+    "level=2,waterlogged=false": { "model": "discount_feeding_trough:block/feeding_trough_half" },
+    "level=2,waterlogged=true": { "model": "discount_feeding_trough:block/feeding_trough_half" },
+    "level=3,waterlogged=false": { "model": "discount_feeding_trough:block/feeding_trough_full" },
+    "level=3,waterlogged=true": { "model": "discount_feeding_trough:block/feeding_trough_full" },
+    "level=4,waterlogged=false": { "model": "discount_feeding_trough:block/feeding_trough_full" },
+    "level=4,waterlogged=true": { "model": "discount_feeding_trough:block/feeding_trough_full" }
+  }
+}

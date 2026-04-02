@@ -1,7 +1,7 @@
 package com.polymer.feedingtrough.entity.ai.behavior;
 
 import com.google.common.collect.ImmutableMap;
-import com.polymer.feedingtrough.AnimalFeedingTroughMod;
+import com.polymer.feedingtrough.DiscountFeedingTroughMod;
 import com.polymer.feedingtrough.block.entity.FeedingTroughBlockEntity;
 import net.minecraft.entity.ai.brain.*;
 import net.minecraft.entity.ai.brain.task.MultiTickTask;
@@ -30,7 +30,7 @@ public class SelfFeedBehavior extends MultiTickTask<AnimalEntity> {
                 .put(MemoryModuleType.WALK_TARGET, MemoryModuleState.REGISTERED)
                 .put(MemoryModuleType.TEMPTATION_COOLDOWN_TICKS, MemoryModuleState.VALUE_ABSENT)
                 .put(MemoryModuleType.IS_TEMPTED, MemoryModuleState.VALUE_ABSENT)
-                .put(AnimalFeedingTroughMod.FEEDING_TROUGH_MEMORY, MemoryModuleState.VALUE_PRESENT)
+                .put(DiscountFeedingTroughMod.FEEDING_TROUGH_MEMORY, MemoryModuleState.VALUE_PRESENT)
                 .put(MemoryModuleType.BREED_TARGET, MemoryModuleState.VALUE_ABSENT)
                 .put(MemoryModuleType.IS_PANICKING, MemoryModuleState.VALUE_ABSENT)
                 .build());
@@ -43,7 +43,7 @@ public class SelfFeedBehavior extends MultiTickTask<AnimalEntity> {
     }
 
     protected Optional<FeedingTroughBlockEntity> getFeedingTrough(AnimalEntity animal) {
-        return animal.getBrain().getOptionalRegisteredMemory(AnimalFeedingTroughMod.FEEDING_TROUGH_MEMORY);
+        return animal.getBrain().getOptionalRegisteredMemory(DiscountFeedingTroughMod.FEEDING_TROUGH_MEMORY);
     }
 
     @Override
@@ -82,19 +82,19 @@ public class SelfFeedBehavior extends MultiTickTask<AnimalEntity> {
 
         FeedingTroughBlockEntity trough = opt.get();
         if (!trough.isTroughEnabled()) {
-            animal.getBrain().forget(AnimalFeedingTroughMod.FEEDING_TROUGH_MEMORY);
+            animal.getBrain().forget(DiscountFeedingTroughMod.FEEDING_TROUGH_MEMORY);
             return;
         }
 
         long serverTick = FeedingTroughBlockEntity.getServerTick(world.getServer());
         if (!trough.canAnimalFeedFromTrough(animal, serverTick)) {
-            animal.getBrain().forget(AnimalFeedingTroughMod.FEEDING_TROUGH_MEMORY);
+            animal.getBrain().forget(DiscountFeedingTroughMod.FEEDING_TROUGH_MEMORY);
             return;
         }
 
         int feedSlot = findFoodSlot(animal, trough);
         if (feedSlot == -1) {
-            animal.getBrain().forget(AnimalFeedingTroughMod.FEEDING_TROUGH_MEMORY);
+            animal.getBrain().forget(DiscountFeedingTroughMod.FEEDING_TROUGH_MEMORY);
             return;
         }
 

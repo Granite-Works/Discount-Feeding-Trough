@@ -1,6 +1,6 @@
 package com.polymer.feedingtrough.block.entity;
 
-import com.polymer.feedingtrough.AnimalFeedingTroughMod;
+import com.polymer.feedingtrough.DiscountFeedingTroughMod;
 import com.polymer.feedingtrough.block.FeedingTroughBlock;
 import com.polymer.feedingtrough.screen.FeedingTroughScreenHandler;
 import it.unimi.dsi.fastutil.objects.Object2LongOpenHashMap;
@@ -54,7 +54,7 @@ public class FeedingTroughBlockEntity extends BlockEntity implements Inventory, 
     private final Object2LongOpenHashMap<UUID> lastFedByMob = new Object2LongOpenHashMap<>();
 
     public FeedingTroughBlockEntity(BlockPos pos, BlockState state) {
-        super(AnimalFeedingTroughMod.FEEDING_TROUGH_BLOCK_ENTITY, pos, state);
+        super(DiscountFeedingTroughMod.FEEDING_TROUGH_BLOCK_ENTITY, pos, state);
     }
 
     public static void tick(World world, BlockPos pos, BlockState state, FeedingTroughBlockEntity be) {

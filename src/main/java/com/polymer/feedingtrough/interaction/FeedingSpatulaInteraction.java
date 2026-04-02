@@ -1,7 +1,9 @@
 package com.polymer.feedingtrough.interaction;
 
-import com.polymer.feedingtrough.AnimalFeedingTroughMod;
+import com.polymer.feedingtrough.DiscountFeedingTroughMod;
 import com.polymer.feedingtrough.block.entity.FeedingTroughBlockEntity;
+import com.polymer.feedingtrough.ui.TroughBedrockForm;
+import com.polymer.feedingtrough.util.BedrockPlayerHelper;
 import net.fabricmc.fabric.api.event.player.AttackBlockCallback;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.server.network.ServerPlayerEntity;
@@ -13,7 +15,7 @@ import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * Sneak + left-click: cycle which setting is active (enabled / range / cooldown / reset).
- * Right-click: change that setting (toggle, step, or apply reset).
+ * Right-click: change that setting (toggle, step, or apply reset). Bedrock players get a form instead.
  */
 public final class FeedingSpatulaInteraction {
     private static final ConcurrentHashMap<java.util.UUID, Session> SESSIONS = new ConcurrentHashMap<>();
@@ -30,10 +32,13 @@ public final class FeedingSpatulaInteraction {
             if (world.isClient() || player.isSpectator() || !player.isSneaking() || !(player instanceof ServerPlayerEntity sp)) {
                 return ActionResult.PASS;
             }
+            if (BedrockPlayerHelper.isBedrockPlayer(sp.getUuid())) {
+                return ActionResult.PASS;
+            }
             if (!holdingFeedingSpatula(player)) {
                 return ActionResult.PASS;
             }
-            if (!world.getBlockState(pos).getBlock().equals(AnimalFeedingTroughMod.FEEDING_TROUGH_BLOCK)) {
+            if (!world.getBlockState(pos).getBlock().equals(DiscountFeedingTroughMod.FEEDING_TROUGH_BLOCK)) {
                 return ActionResult.PASS;
             }
             if (!(world.getBlockEntity(pos) instanceof FeedingTroughBlockEntity trough)) {
@@ -48,7 +53,9 @@ public final class FeedingSpatulaInteraction {
     }
 
     /**
-     * @return true if handled (caller should not open GUI)
+     * Right-click trough with spatula: Bedrock gets a form; Java uses sneak+attack field + apply.
+     *
+     * @return true if handled (caller should not open inventory GUI)
      */
     public static boolean tryUseSpatulaOnTrough(ServerPlayerEntity player, FeedingTroughBlockEntity trough) {
         if (!holdingFeedingSpatula(player)) {
@@ -57,13 +64,17 @@ public final class FeedingSpatulaInteraction {
         if (!canReach(player, trough)) {
             return false;
         }
+        if (BedrockPlayerHelper.isBedrockPlayer(player.getUuid())) {
+            TroughBedrockForm.open(player, trough);
+            return true;
+        }
         onUseApplyValue(player, trough);
         return true;
     }
 
     public static boolean holdingFeedingSpatula(PlayerEntity player) {
-        return player.getMainHandStack().isOf(AnimalFeedingTroughMod.FEEDING_SPATULA_ITEM)
-                || player.getOffHandStack().isOf(AnimalFeedingTroughMod.FEEDING_SPATULA_ITEM);
+        return player.getMainHandStack().isOf(DiscountFeedingTroughMod.FEEDING_SPATULA_ITEM)
+                || player.getOffHandStack().isOf(DiscountFeedingTroughMod.FEEDING_SPATULA_ITEM);
     }
 
     private static boolean canReach(ServerPlayerEntity player, FeedingTroughBlockEntity trough) {

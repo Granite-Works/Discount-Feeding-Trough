@@ -4,12 +4,15 @@ import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.BoolArgumentType;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.polymer.feedingtrough.block.entity.FeedingTroughBlockEntity;
+import com.polymer.feedingtrough.ui.TroughBedrockForm;
+import com.polymer.feedingtrough.util.BedrockPlayerHelper;
 import net.minecraft.command.CommandRegistryAccess;
 import net.minecraft.command.argument.BlockPosArgumentType;
 import net.minecraft.server.command.CommandManager;
 import net.minecraft.server.command.ServerCommandSource;
 import net.minecraft.command.permission.Permission;
 import net.minecraft.command.permission.PermissionLevel;
+import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.text.Text;
 import net.minecraft.util.math.BlockPos;
@@ -28,6 +31,16 @@ public final class FeedingTroughCommands {
                     ctx.getSource().sendFeedback(() -> Text.translatable("command.discount_feeding_trough.help"), false);
                     return 1;
                 }))
+                .then(literal("ui")
+                        .then(argument("pos", BlockPosArgumentType.blockPos())
+                                .executes(ctx -> {
+                                    if (!(ctx.getSource().getEntity() instanceof ServerPlayerEntity player)) {
+                                        ctx.getSource().sendError(Text.translatable("command.discount_feeding_trough.ui.needs_player"));
+                                        return 0;
+                                    }
+                                    BlockPos pos = BlockPosArgumentType.getBlockPos(ctx, "pos");
+                                    return openUi(ctx.getSource(), player, pos);
+                                })))
                 .then(literal("setrange")
                         .then(argument("pos", BlockPosArgumentType.blockPos())
                                 .then(argument("blocks", IntegerArgumentType.integer(
@@ -92,6 +105,29 @@ public final class FeedingTroughCommands {
                     trough.getDetectionRange(),
                     trough.getFeedCooldownSeconds()), false);
         });
+    }
+
+    private static int openUi(ServerCommandSource source, ServerPlayerEntity player, BlockPos pos) {
+        if (!(source.getWorld() instanceof ServerWorld world)) {
+            source.sendError(Text.translatable("command.discount_feeding_trough.not_server_world"));
+            return 0;
+        }
+        var be = world.getBlockEntity(pos);
+        if (!(be instanceof FeedingTroughBlockEntity trough)) {
+            source.sendError(Text.translatable("command.discount_feeding_trough.not_trough"));
+            return 0;
+        }
+        if (BedrockPlayerHelper.isBedrockPlayer(player.getUuid())) {
+            TroughBedrockForm.open(player, trough);
+            source.sendFeedback(() -> Text.translatable("command.discount_feeding_trough.ui.opened"), true);
+            return 1;
+        }
+        source.sendFeedback(() -> Text.translatable("command.discount_feeding_trough.info",
+                trough.isTroughEnabled(),
+                trough.getDetectionRange(),
+                trough.getFeedCooldownSeconds()), false);
+        source.sendFeedback(() -> Text.translatable("command.discount_feeding_trough.ui.java_hint"), false);
+        return 1;
     }
 
     private static int modify(ServerCommandSource source, BlockPos pos, java.util.function.Consumer<FeedingTroughBlockEntity> action) {

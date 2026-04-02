@@ -2,7 +2,7 @@ package com.polymer.feedingtrough.mixin;
 
 import com.google.common.collect.ImmutableList;
 import com.mojang.datafixers.util.Pair;
-import com.polymer.feedingtrough.AnimalFeedingTroughMod;
+import com.polymer.feedingtrough.DiscountFeedingTroughMod;
 import com.polymer.feedingtrough.entity.ai.behavior.SelfFeedBehavior;
 import net.minecraft.entity.ai.brain.MemoryModuleType;
 import net.minecraft.entity.ai.brain.sensor.Sensor;
@@ -31,11 +31,11 @@ public class ArmadilloBrainMixin {
     private static void addFeedingTroughSensorAndMemory(CallbackInfo ci) {
         SENSOR_TYPES = ImmutableList.<SensorType<? extends Sensor<? super ArmadilloEntity>>>builder()
                 .addAll(SENSOR_TYPES)
-                .add(AnimalFeedingTroughMod.ARMADILLO_TROUGH_SENSOR)
+                .add(DiscountFeedingTroughMod.ARMADILLO_TROUGH_SENSOR)
                 .build();
         MEMORY_MODULE_TYPES = ImmutableList.<MemoryModuleType<?>>builder()
                 .addAll(MEMORY_MODULE_TYPES)
-                .add(AnimalFeedingTroughMod.FEEDING_TROUGH_MEMORY)
+                .add(DiscountFeedingTroughMod.FEEDING_TROUGH_MEMORY)
                 .build();
     }
 

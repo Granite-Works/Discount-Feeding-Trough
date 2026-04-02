@@ -1,0 +1,17 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Discount Feeding Trough",
+    "description": "Translations and Geyser item icons for Discount's Feeding Trough (Bedrock via Geyser).",
+    "uuid": "1167ea20-35b4-41a2-8ab7-4a1c0afc68e1",
+    "version": [1, 1, 5],
+    "min_engine_version": [1, 21, 0]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "5583931d-1e90-4309-98d8-2b093d2bdf2c",
+      "version": [1, 1, 5]
+    }
+  ]
+}

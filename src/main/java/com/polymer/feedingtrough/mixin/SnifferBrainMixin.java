@@ -2,7 +2,7 @@ package com.polymer.feedingtrough.mixin;
 
 import com.google.common.collect.ImmutableList;
 import com.mojang.datafixers.util.Pair;
-import com.polymer.feedingtrough.AnimalFeedingTroughMod;
+import com.polymer.feedingtrough.DiscountFeedingTroughMod;
 import com.polymer.feedingtrough.entity.ai.behavior.SelfFeedBehavior;
 import net.minecraft.entity.ai.brain.MemoryModuleType;
 import net.minecraft.entity.ai.brain.sensor.Sensor;
@@ -33,10 +33,10 @@ public class SnifferBrainMixin {
     @Inject(method = "<clinit>", at = @At("TAIL"))
     private static void addFeedingTroughSensorAndMemory(CallbackInfo ci) {
         SENSORS = new ArrayList<>(SENSORS);
-        SENSORS.add(AnimalFeedingTroughMod.SNIFFER_TROUGH_SENSOR);
+        SENSORS.add(DiscountFeedingTroughMod.SNIFFER_TROUGH_SENSOR);
 
         MEMORY_MODULES = new ArrayList<>(MEMORY_MODULES);
-        MEMORY_MODULES.add(AnimalFeedingTroughMod.FEEDING_TROUGH_MEMORY);
+        MEMORY_MODULES.add(DiscountFeedingTroughMod.FEEDING_TROUGH_MEMORY);
     }
 
     @ModifyArg(method = "addIdleActivities",

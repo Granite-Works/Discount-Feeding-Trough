@@ -1,9 +1,12 @@
 package com.polymer.feedingtrough.block;
 
 import com.mojang.serialization.MapCodec;
-import com.polymer.feedingtrough.AnimalFeedingTroughMod;
+import com.polymer.feedingtrough.DiscountFeedingTroughMod;
 import com.polymer.feedingtrough.block.entity.FeedingTroughBlockEntity;
 import com.polymer.feedingtrough.interaction.FeedingSpatulaInteraction;
+import com.polymer.feedingtrough.network.TroughNetworking;
+import com.polymer.feedingtrough.screen.FeedingTroughScreenHandler;
+import com.polymer.feedingtrough.util.BedrockPlayerHelper;
 import eu.pb4.polymer.blocks.api.BlockModelType;
 import eu.pb4.polymer.blocks.api.PolymerBlockModel;
 import eu.pb4.polymer.blocks.api.PolymerBlockResourceUtils;
@@ -13,6 +16,7 @@ import net.minecraft.block.entity.BlockEntity;
 import net.minecraft.block.entity.BlockEntityTicker;
 import net.minecraft.block.entity.BlockEntityType;
 import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.entity.player.PlayerInventory;
 import net.minecraft.fluid.FluidState;
 import net.minecraft.fluid.Fluids;
 import net.minecraft.item.ItemPlacementContext;
@@ -25,6 +29,9 @@ import net.minecraft.state.StateManager;
 import net.minecraft.state.property.BooleanProperty;
 import net.minecraft.state.property.IntProperty;
 import net.minecraft.state.property.Properties;
+import net.minecraft.screen.NamedScreenHandlerFactory;
+import net.minecraft.screen.ScreenHandler;
+import net.minecraft.text.Text;
 import net.minecraft.util.ActionResult;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.ItemScatterer;
@@ -67,16 +74,23 @@ public class FeedingTroughBlock extends BlockWithEntity implements PolymerTextur
 
         this.emptyPolymerState = PolymerBlockResourceUtils.requestBlock(
                 BlockModelType.CACTUS_BLOCK,
-                PolymerBlockModel.of(Identifier.of(AnimalFeedingTroughMod.MOD_ID, "block/feeding_trough_empty"))
+                PolymerBlockModel.of(Identifier.of(DiscountFeedingTroughMod.MOD_ID, "block/feeding_trough_empty"))
         );
         this.halfPolymerState = PolymerBlockResourceUtils.requestBlock(
                 BlockModelType.CACTUS_BLOCK,
-                PolymerBlockModel.of(Identifier.of(AnimalFeedingTroughMod.MOD_ID, "block/feeding_trough_half"))
+                PolymerBlockModel.of(Identifier.of(DiscountFeedingTroughMod.MOD_ID, "block/feeding_trough_half"))
         );
         this.fullPolymerState = PolymerBlockResourceUtils.requestBlock(
                 BlockModelType.CACTUS_BLOCK,
-                PolymerBlockModel.of(Identifier.of(AnimalFeedingTroughMod.MOD_ID, "block/feeding_trough_full"))
+                PolymerBlockModel.of(Identifier.of(DiscountFeedingTroughMod.MOD_ID, "block/feeding_trough_full"))
         );
+    }
+
+    /**
+     * True when the state is what Bedrock / vanilla-protocol viewers see for this trough (composter proxy).
+     */
+    public static boolean isPolymerDisplayState(BlockState state) {
+        return state.isOf(Blocks.COMPOSTER);
     }
 
     @Override
@@ -91,7 +105,7 @@ public class FeedingTroughBlock extends BlockWithEntity implements PolymerTextur
 
     @Override
     public BlockState getPolymerBlockState(BlockState state, PacketContext context) {
-        if (isBedrockPlayer(context)) {
+        if (isBedrockPolymerContext(context)) {
             int level = state.get(LEVEL);
             int composterLevel = switch (level) {
                 case 0 -> 0;
@@ -115,9 +129,9 @@ public class FeedingTroughBlock extends BlockWithEntity implements PolymerTextur
                 : Blocks.COMPOSTER.getDefaultState();
     }
 
-    private static boolean isBedrockPlayer(PacketContext context) {
+    private static boolean isBedrockPolymerContext(PacketContext context) {
         if (context.getPlayer() instanceof ServerPlayerEntity player) {
-            return player.getUuid().getMostSignificantBits() == 0;
+            return BedrockPlayerHelper.isBedrockPlayer(player.getUuid());
         }
         return false;
     }
@@ -141,7 +155,7 @@ public class FeedingTroughBlock extends BlockWithEntity implements PolymerTextur
     @Nullable
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(World world, BlockState state, BlockEntityType<T> type) {
-        return world.isClient() ? null : validateTicker(type, AnimalFeedingTroughMod.FEEDING_TROUGH_BLOCK_ENTITY, FeedingTroughBlockEntity::tick);
+        return world.isClient() ? null : validateTicker(type, DiscountFeedingTroughMod.FEEDING_TROUGH_BLOCK_ENTITY, FeedingTroughBlockEntity::tick);
     }
 
     @Override
@@ -152,9 +166,13 @@ public class FeedingTroughBlock extends BlockWithEntity implements PolymerTextur
         if (player instanceof ServerPlayerEntity sp
                 && FeedingSpatulaInteraction.holdingFeedingSpatula(player)) {
             BlockEntity be = world.getBlockEntity(pos);
-            if (be instanceof FeedingTroughBlockEntity trough
-                    && FeedingSpatulaInteraction.tryUseSpatulaOnTrough(sp, trough)) {
-                return ActionResult.SUCCESS_SERVER;
+            if (be instanceof FeedingTroughBlockEntity trough) {
+                if (TroughNetworking.trySendTroughConfigUi(sp, trough)) {
+                    return ActionResult.SUCCESS_SERVER;
+                }
+                if (FeedingSpatulaInteraction.tryUseSpatulaOnTrough(sp, trough)) {
+                    return ActionResult.SUCCESS_SERVER;
+                }
             }
         }
         return ActionResult.PASS_TO_DEFAULT_BLOCK_ACTION;
@@ -168,7 +186,21 @@ public class FeedingTroughBlock extends BlockWithEntity implements PolymerTextur
         BlockEntity be = world.getBlockEntity(pos);
         if (be instanceof FeedingTroughBlockEntity trough) {
             trough.dropStoredXp(world, player);
-            player.openHandledScreen(trough);
+            if (BedrockPlayerHelper.isBedrockPlayer(player.getUuid())) {
+                player.openHandledScreen(new NamedScreenHandlerFactory() {
+                    @Override
+                    public Text getDisplayName() {
+                        return Text.literal("Discount's Feeding Trough");
+                    }
+
+                    @Override
+                    public ScreenHandler createMenu(int syncId, PlayerInventory inventory, PlayerEntity playerEntity) {
+                        return new FeedingTroughScreenHandler(syncId, inventory, trough);
+                    }
+                });
+            } else {
+                player.openHandledScreen(trough);
+            }
         }
         return ActionResult.SUCCESS_SERVER;
     }

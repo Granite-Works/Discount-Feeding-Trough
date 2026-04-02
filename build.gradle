@@ -12,10 +12,18 @@ base {
 
 repositories {
     maven { url "https://maven.nucleoid.xyz" }
+    maven { url "https://repo.opencollab.dev/main/" }
 }
 
 loom {
     accessWidenerPath = file("src/main/resources/discount_feeding_trough.accesswidener")
+    splitEnvironmentSourceSets()
+    mods {
+        "discount_feeding_trough" {
+            sourceSet sourceSets.main
+            sourceSet sourceSets.client
+        }
+    }
 }
 
 dependencies {
@@ -24,10 +32,15 @@ dependencies {
     modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
     modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
 
+    clientImplementation sourceSets.main.output
+
     modImplementation include("eu.pb4:polymer-core:${project.polymer_version}")
     modImplementation include("eu.pb4:polymer-blocks:${project.polymer_version}")
     modImplementation include("eu.pb4:polymer-resource-pack:${project.polymer_version}")
     modImplementation include("eu.pb4:polymer-autohost:${project.polymer_version}")
+
+    compileOnly "org.geysermc.floodgate:api:2.2.4-SNAPSHOT"
+    compileOnly "org.geysermc.geyser:api:2.9.0-SNAPSHOT"
 }
 
 processResources {
@@ -52,4 +65,19 @@ jar {
     from("LICENSE") {
         rename { "${it}_${project.base.archivesName.get()}" }
     }
+}
+
+// All distributable JARs go to <projectDir>/build/libs/ (e.g. F:\animal-feeding-trough-polymer\build\libs).
+def modLibsDir = layout.buildDirectory.dir('libs')
+tasks.named('jar', Jar) {
+    destinationDirectory.set(modLibsDir)
+}
+tasks.named('sourcesJar', Jar) {
+    destinationDirectory.set(modLibsDir)
+}
+tasks.named('remapJar') {
+    destinationDirectory.set(modLibsDir)
+}
+tasks.named('remapSourcesJar') {
+    destinationDirectory.set(modLibsDir)
 }

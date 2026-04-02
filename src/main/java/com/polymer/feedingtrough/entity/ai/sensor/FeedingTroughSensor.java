@@ -1,7 +1,7 @@
 package com.polymer.feedingtrough.entity.ai.sensor;
 
 import com.google.common.collect.ImmutableSet;
-import com.polymer.feedingtrough.AnimalFeedingTroughMod;
+import com.polymer.feedingtrough.DiscountFeedingTroughMod;
 import com.polymer.feedingtrough.block.entity.FeedingTroughBlockEntity;
 import com.polymer.feedingtrough.util.TroughDistanceHelper;
 import net.minecraft.block.entity.BlockEntity;
@@ -31,7 +31,7 @@ public class FeedingTroughSensor extends Sensor<PathAwareEntity> {
     @Override
     protected void sense(ServerWorld world, PathAwareEntity entity) {
         Brain<?> brain = entity.getBrain();
-        MemoryModuleType<FeedingTroughBlockEntity> memoryModule = AnimalFeedingTroughMod.FEEDING_TROUGH_MEMORY;
+        MemoryModuleType<FeedingTroughBlockEntity> memoryModule = DiscountFeedingTroughMod.FEEDING_TROUGH_MEMORY;
 
         BlockPos mobPos = entity.getBlockPos();
         BlockPos minPos = mobPos.add(-MAX_SEARCH_RADIUS, -MAX_SEARCH_RADIUS, -MAX_SEARCH_RADIUS);
@@ -78,6 +78,6 @@ public class FeedingTroughSensor extends Sensor<PathAwareEntity> {
 
     @Override
     public Set<MemoryModuleType<?>> getOutputMemoryModules() {
-        return ImmutableSet.of(AnimalFeedingTroughMod.FEEDING_TROUGH_MEMORY);
+        return ImmutableSet.of(DiscountFeedingTroughMod.FEEDING_TROUGH_MEMORY);
     }
 }

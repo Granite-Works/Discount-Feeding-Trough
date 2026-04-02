@@ -29,3 +29,6 @@ remappedSrc/
 # Extracted class files (from jar inspection)
 /com/
 /eu/
+
+# Stray decompiled/extracted Minecraft sources (not part of the mod)
+/net/

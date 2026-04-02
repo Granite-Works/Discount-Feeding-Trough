@@ -1,7 +1,7 @@
 package com.polymer.feedingtrough.mixin;
 
 import com.google.common.collect.ImmutableList;
-import com.polymer.feedingtrough.AnimalFeedingTroughMod;
+import com.polymer.feedingtrough.DiscountFeedingTroughMod;
 import net.minecraft.entity.ai.brain.MemoryModuleType;
 import net.minecraft.entity.ai.brain.sensor.Sensor;
 import net.minecraft.entity.ai.brain.sensor.SensorType;
@@ -26,11 +26,11 @@ public class GoatEntityMixin {
     private static void addFeedingTroughSensorAndMemory(CallbackInfo ci) {
         SENSORS = ImmutableList.<SensorType<? extends Sensor<? super GoatEntity>>>builder()
                 .addAll(SENSORS)
-                .add(AnimalFeedingTroughMod.GOAT_TROUGH_SENSOR)
+                .add(DiscountFeedingTroughMod.GOAT_TROUGH_SENSOR)
                 .build();
         MEMORY_MODULES = ImmutableList.<MemoryModuleType<?>>builder()
                 .addAll(MEMORY_MODULES)
-                .add(AnimalFeedingTroughMod.FEEDING_TROUGH_MEMORY)
+                .add(DiscountFeedingTroughMod.FEEDING_TROUGH_MEMORY)
                 .build();
     }
 }

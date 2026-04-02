@@ -5,7 +5,7 @@
         "###"
     ],
     "key": {
-        "#": "#minecraft:wooden_slabs"
+        "#": "minecraft:oak_slab"
     },
     "result": {
         "id": "discount_feeding_trough:feeding_trough",

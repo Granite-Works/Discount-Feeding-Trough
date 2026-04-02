@@ -1,0 +1,32 @@
+{
+  "format_version": 2,
+  "items": {
+    "minecraft:composter": [
+      {
+        "type": "definition",
+        "model": "discount_feeding_trough:feeding_trough",
+        "bedrock_identifier": "discount_feeding_trough:feeding_trough_item",
+        "display_name": "Discount's Feeding Trough",
+        "bedrock_options": {
+          "icon": "discount_feeding_trough.feeding_trough_icon",
+          "creative_category": "nature",
+          "creative_group": "itemGroup.name.miscItem"
+        }
+      }
+    ],
+    "minecraft:iron_hoe": [
+      {
+        "type": "definition",
+        "model": "discount_feeding_trough:feeding_spatula",
+        "bedrock_identifier": "discount_feeding_trough:feeding_spatula_item",
+        "display_name": "Discount's Feeding Spatula",
+        "bedrock_options": {
+          "icon": "discount_feeding_trough.feeding_spatula_icon",
+          "display_handheld": true,
+          "creative_category": "equipment",
+          "creative_group": "itemGroup.name.hoe"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "resource_pack_name": "discount_feeding_trough",
+  "texture_name": "atlas.items",
+  "texture_data": {
+    "discount_feeding_trough.feeding_trough_icon": {
+      "textures": "textures/items/composter"
+    },
+    "discount_feeding_trough.feeding_spatula_icon": {
+      "textures": "textures/items/iron_hoe"
+    }
+  }
+}

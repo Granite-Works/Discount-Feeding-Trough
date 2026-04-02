@@ -3,11 +3,13 @@ package com.polymer.feedingtrough;
 import com.polymer.feedingtrough.block.FeedingTroughBlock;
 import com.polymer.feedingtrough.block.entity.FeedingTroughBlockEntity;
 import com.polymer.feedingtrough.command.FeedingTroughCommands;
+import com.polymer.feedingtrough.network.ServerClientModState;
+import com.polymer.feedingtrough.network.TroughNetworking;
 import com.polymer.feedingtrough.entity.ai.sensor.FeedingTroughSensor;
 import com.polymer.feedingtrough.interaction.FeedingSpatulaInteraction;
 import com.polymer.feedingtrough.item.FeedingSpatulaItem;
+import com.polymer.feedingtrough.item.FeedingTroughPolymerItem;
 import eu.pb4.polymer.core.api.block.PolymerBlockUtils;
-import eu.pb4.polymer.core.api.item.PolymerBlockItem;
 import eu.pb4.polymer.resourcepack.api.PolymerResourcePackUtils;
 import eu.pb4.polymer.rsm.api.RegistrySyncUtils;
 import net.fabricmc.api.ModInitializer;
@@ -39,11 +41,12 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Optional;
 
-public class AnimalFeedingTroughMod implements ModInitializer {
+public class DiscountFeedingTroughMod implements ModInitializer {
     public static final String MOD_ID = "discount_feeding_trough";
     public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
     public static final Identifier FEEDING_TROUGH_ID = Identifier.of(MOD_ID, "feeding_trough");
+
     public static final Identifier FEEDING_SPATULA_ID = Identifier.of(MOD_ID, "feeding_spatula");
 
     public static final Block FEEDING_TROUGH_BLOCK = new FeedingTroughBlock(
@@ -55,12 +58,11 @@ public class AnimalFeedingTroughMod implements ModInitializer {
                     .registryKey(RegistryKey.of(RegistryKeys.BLOCK, FEEDING_TROUGH_ID))
     );
 
-    public static final Item FEEDING_TROUGH_ITEM = new PolymerBlockItem(
+    public static final Item FEEDING_TROUGH_ITEM = new FeedingTroughPolymerItem(
             FEEDING_TROUGH_BLOCK,
             new Item.Settings()
                     .registryKey(RegistryKey.of(RegistryKeys.ITEM, FEEDING_TROUGH_ID))
-                    .useBlockPrefixedTranslationKey(),
-            Items.COMPOSTER
+                    .useBlockPrefixedTranslationKey()
     );
 
     public static final Item FEEDING_SPATULA_ITEM = new FeedingSpatulaItem(
@@ -98,10 +100,13 @@ public class AnimalFeedingTroughMod implements ModInitializer {
         invalidateResourcePackIfVersionChanged();
 
         PolymerResourcePackUtils.addModAssets(MOD_ID);
-        PolymerResourcePackUtils.markAsRequired();
+        // Do not markAsRequired(): Bedrock via Geyser is prompted to download that Java-only pack, which often
+        // shows as 0 MB and never delivers Bedrock .lang files. Modded Java clients load assets from the JAR.
 
         Registry.register(Registries.BLOCK, FEEDING_TROUGH_ID, FEEDING_TROUGH_BLOCK);
+        RegistrySyncUtils.setServerEntry(Registries.BLOCK, FEEDING_TROUGH_ID);
         Registry.register(Registries.ITEM, FEEDING_TROUGH_ID, FEEDING_TROUGH_ITEM);
+        RegistrySyncUtils.setServerEntry(Registries.ITEM, FEEDING_TROUGH_ID);
         Registry.register(Registries.ITEM, FEEDING_SPATULA_ID, FEEDING_SPATULA_ITEM);
         RegistrySyncUtils.setServerEntry(Registries.ITEM, FEEDING_SPATULA_ID);
         Registry.register(Registries.BLOCK_ENTITY_TYPE, FEEDING_TROUGH_ID, FEEDING_TROUGH_BLOCK_ENTITY);
@@ -129,14 +134,18 @@ public class AnimalFeedingTroughMod implements ModInitializer {
             entries.add(FEEDING_SPATULA_ITEM);
         });
 
+        TroughNetworking.register();
+
         FeedingSpatulaInteraction.register();
 
-        ServerPlayConnectionEvents.DISCONNECT.register((handler, server) ->
-                FeedingSpatulaInteraction.removeSession(handler.getPlayer().getUuid()));
+        ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> {
+            FeedingSpatulaInteraction.removeSession(handler.getPlayer().getUuid());
+            ServerClientModState.remove(handler.getPlayer().getUuid());
+        });
 
         CommandRegistrationCallback.EVENT.register(FeedingTroughCommands::register);
 
-        LOGGER.info("Animal Feeding Trough (Polymer) initialized");
+        LOGGER.info("Discount Feeding Trough (Polymer) initialized");
     }
 
     private void invalidateResourcePackIfVersionChanged() {
